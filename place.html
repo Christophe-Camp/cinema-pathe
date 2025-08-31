@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Pathé</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="responsive.css">
+  </head>
+  <body>
+    <main>
+      <div class="container-colonne">
+        <div class="row-colonne">
+          <!-- En-tête avec fil d'Ariane et bouton retour -->
+          <header class="page-header">
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+              <ul>
+                <!-- Navigation du processus de réservation -->
+                <li>
+                  <a href="index.html">Accueil</a>
+                  <img src="/assets/images/pictos/fleche.png" alt="" class="fleche" aria-hidden="true">
+                </li>
+                <li>
+                  <a href="seance.html">Choisir une séance</a>
+                  <img src="/assets/images/pictos/fleche.png" alt="" class="fleche" aria-hidden="true">
+                </li>
+                <li>
+                  <a href="place.html" class="active" aria-current="page">Vos places</a>
+                </li>
+              </ul>
+            </nav>
+            <!-- Bouton de retour à la page précédente -->
+            <button class="btn-retour" onclick="window.location.href='seance.html'" aria-label="Retour">
+              <img src="/assets/images/pictos/fleche.png" alt="Flèche retour" class="fleche-retour">
+              Retour
+            </button>
+          </header>
+          <!-- Section principale : sélection des places -->
+          <section class="tarif">
+            <!-- Colonne gauche : infos du film -->
+            <div class="colonne-left">
+              <img id="film-bg" class="film-bg" src="/assets/images/films/weapons.jpg" alt="Affiche en fond du film">
+              <div class="film-content">
+                <div>
+                  <img src="assets/images/pictos/logo-pathe-blanc.png" alt="Logo Pathé" class="logo">
+                </div>
+                <div>
+                  <img id="film-affiche" class="film-affiche" src="/assets/images/films/weapons.jpg" alt="Affiche du film">
+                </div>
+                <!-- Informations dynamiques sur le film -->
+                <div class="info-film color-primary">
+                  <h2 id="film-title">Titre du film</h2>
+                  <button class="btn-changer" onclick="window.location.href='seance.html'">Changer de film</button>
+                  <p>Séance : <span id="film-horaire"></span></p>
+                  <p class="heure-fin">Fin prévue à <span id="fin-seance"></span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Colonne droite : plan de salle -->
+            <div class="colonne-right">
+              <!-- Haut de la colonne : plan + titre -->
+              <div class="contenu-haut">
+                <span id="numero-salle" class="numero-salle"></span>
+                <h1>Sélectionnez vos places</h1>
+                <p class="places-libres"></p>
+                <!-- Le plan de salle sera généré ici -->
+                <div class="plan-salle" id="plan-salle"></div>
+              </div>
+              <!-- Bas de la colonne : légende + bouton réserver -->
+              <div class="bas-colonne">
+                <div class="ligne-ecran">
+                  <span class="trait-ecran"></span>
+                  <span class="texte-ecran">Ecran</span>
+                  <span class="trait-ecran"></span>
+                </div>
+                <!-- Légende pour les types de sièges -->
+                <div class="infos-legende">
+                  <div class="legende-seats">
+                    <div><img src="/assets/images/pictos/siege-vert.png" alt="Mes places"> Mes places</div>
+                    <div><img src="/assets/images/pictos/siege-jaune.png" alt="Places libres"> Places libres</div>
+                    <div><img src="/assets/images/pictos/siege-gris.png" alt="Places occupées"> Places occupées</div>
+                  </div>
+                  <!-- Affichage dynamique des places sélectionnées -->
+                  <div>
+                    <p class="places-selectionnees" aria-live="polite"></p>
+                  </div>
+                </div>
+                <!-- Bouton pour valider les places sélectionnées -->
+                <button class="btn-reserver" aria-label="Réserver mes places">
+                  Réserver mes places <img src="/assets/images/pictos/fleche-droite.png" alt="fleche continuer" class="fleche-continuer">
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <!-- Scripts JS -->
+    <script src="assets/javascript/place.js"></script>
+    <script src="assets/javascript/reservation.js"></script>
+  </body>
+</html>

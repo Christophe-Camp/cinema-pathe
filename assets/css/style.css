@@ -1,0 +1,1428 @@
+/* ===============================
+   RESET & BASE
+=================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a, li, ul {
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  
+  font-family: heebo-regular, sans-serif;
+}
+
+/* ===============================
+   FONTS
+=================================*/
+@font-face {
+  font-family: 'heebo-black';
+  src: url('/assets/fonts/Heebo/static/Heebo-Black.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'heebo-light';
+  src: url('/assets/fonts/Heebo/static/Heebo-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'heebo-medium';
+  src: url('/assets/fonts/Heebo/static/Heebo-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'heebo-bold';
+  src: url('/assets/fonts/Heebo/static/Heebo-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'heebo-extraBold';
+  src: url('/assets/fonts/Heebo/static/Heebo-ExtraBold.ttf') format('truetype');
+}
+
+
+/* ===============================
+   COULEURS UTILITAIRES
+=================================*/
+.color-primary {
+  color: #ffffff;
+}
+
+.color-bouton-home {
+  color: #0c0c0c;
+}
+
+.bg-seance {
+   background: #090a0b;
+}
+
+/* ===============================
+   CONTAINER & ROW
+=================================*/
+.container {
+  width: 100%;
+  height: auto;
+}
+
+.container-colonne {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  padding: 1rem;
+}
+
+.row-colonne {
+  display: flex;
+  height: 100vh;
+}
+
+.tarif {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+
+/* ===============================
+   HEADER & NAVIGATION
+=================================*/
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  gap: 15px;
+}
+
+/* Fil d'Ariane */
+.fil-ariane {
+  font-size: 14px;
+  color: #aaa;
+  margin: 0 20px;
+}
+
+
+.fil-ariane a {
+  color: #ccc;
+}
+
+.fil-ariane a.active {
+  border-bottom: 1px solid #fff;
+  padding-bottom: 5px;
+  color: #fff;
+  padding-right: 3px;
+}
+
+.fil-ariane span {
+  margin: 0 5px;
+}
+
+.fleche {
+  width: 10px;
+}
+
+/*liens des pages & btn retour en haut de page a partir de la page place */
+.page-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 29px 0 77px;
+}
+
+.page-header ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.header-paiement {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 29px;
+}
+
+.header-paiement ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* ===============================
+   CAROUSEL ACCUEIL
+=================================*/
+.carousel {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.carousel img.active {
+  opacity: 1;
+}
+
+/* ===============================
+   ACCUEIL - HERO
+=================================*/
+.container-home {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.logo-accueil {
+  position: absolute;
+  top: 43px;
+  left: 46px;
+  width: 107px;
+  z-index: 2;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  margin-left: 80px;
+}
+
+.hero-content h1 {
+  font-size: 96px;
+  font-family: heebo-black, sans-serif;
+  line-height: 1;
+}
+
+.hero-content p {
+  font-size: 50px;
+  font-family: heebo-light, sans-serif;
+  line-height: 0.5;
+  margin-bottom: 21px;
+}
+
+.btn-home {
+  width: 429px;
+  height: 65px;
+  background: #FFC107;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-family: heebo-medium, sans-serif;
+  font-size: 21px;
+  margin: 42px 9px;
+}
+
+.btn-home:hover {
+  background: #e0a800;
+  transform: scale(1.05);
+}
+
+.img-ticket {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  transform: rotate(320deg);
+  margin-right: 10px;
+}
+
+/*----------------------------------- ticket ------------------------------------*/
+
+/* Bouton accueil */
+#btn-accueil {
+  background: #202020;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* ===============================
+   FILTRES (Page Séance)
+=================================*/
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 30px;
+}
+
+.filter-select,
+.filter-btn {
+  background: #2a2a2a;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-select:focus,
+.filter-btn:hover {
+  background: #444;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #2a2a2a;
+  border-radius: 4px;
+  padding: 0 10px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  outline: none;
+  width: 150px;
+}
+
+.search-icon {
+  width: 21px;
+}
+
+/* ===============================
+   BOUTON RETOUR
+=================================*/
+.btn-retour {
+  background: #202020;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.fleche-retour {
+  width: 11px;
+  transform: rotate(180deg);
+  margin-right: 20px;
+}
+
+/*a changer par l'effet qui sur trouve sur la page seance*/
+.btn-retour:hover {
+  background: #333; /* un gris plus clair pour contraste */
+  transform: scale(1.05); /* léger zoom */
+}
+
+/*----------------------
+bouton changer de film 
+-----------------------*/
+.btn-changer {
+  width: 123px;
+  height: 31px;
+  color: #ffffff;
+  background-color: #61646a;
+  border-radius: 21px;
+  border: none;
+  font-size: 11px;
+  margin: 0 6px 34px 6px;
+  cursor: pointer;
+}
+
+.btn-changer:hover {
+  background-color: #7a7d85; /* couleur plus claire au survol */
+  transform: translateY(-2px); /* effet de "soulèvement" */
+}
+
+/* ===============================
+   FILMS & FICHES
+=================================*/
+.films-container {
+  padding: 20px;
+}
+
+.film-card {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.film-header {
+  display: flex;
+  gap: 15px;
+}
+
+.film-header img {
+  width: 69px;
+  height: 92px;
+  border-radius: 5px;
+}
+
+.badge {
+  background: red;
+  color: white;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.badge.frisson {
+  background: #ffffff;
+  color: #000000;
+  font-size: 12px;
+  padding: 0 8px;
+  border-radius: 12px;
+}
+
+.seances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.horaire {
+  background: #1c1c1c;
+  border-radius: 8px;
+  width: 147px;
+  height: 91px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end; /* centre verticalement */
+  align-items: start; /* centre horizontalement */
+  gap: 5px; /* espace entre format et horaire */
+  padding: 10px;
+  cursor: pointer;
+  position: relative;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.horaire.selected {
+    outline: 2px solid #ffc107 !important;
+    background-color: rgba(255, 193, 7, 0.2) !important;
+}
+
+.horaire:focus {
+  outline: 2px solid #FFC107;
+  outline-offset: 3px;
+}
+
+.format {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 0; 
+}
+
+.info-seance {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+.horaire-time {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.langue {
+  font-size: 14px;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.picto-handicap {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+
+/* ===============================
+   RETOUR EN HAUT
+=================================*/
+.retour-haut {
+  padding: 20px;
+  position: fixed;
+  bottom: 10px;
+  right: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fleche-haut {
+  background-color: #feb91e;
+  border-radius: 10px;
+  width: 44px; /* Taille du fond */
+  height: 43px; /* Taille du fond */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(270deg);
+  box-sizing: border-box;
+}
+
+.fleche-haut img {
+  width: 21px; /* Taille de l'image */
+  height: 21px; /* Taille de l'image */
+}
+
+/*----------------------------------
+effet pour le curseur sur la page seance
+----------------------------------*/
+.cursor-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;   /* taille minime */
+  height: 1px;
+  background: rgba(0,0,0,0); /* totalement transparent */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+
+  box-shadow: 0 0 70px 20px #ffffff42;
+
+  transform: translate(-9999px, -9999px);
+  transition: transform 0.05s linear;
+}
+
+/*--------------------------------------------------------------- place---------------------------*/
+/* =================== */
+/*   COLONNE GAUCHE    */
+/* =================== */
+.colonne-left {
+  position: relative;
+  width: 40%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.film-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(25%);
+  z-index: 1;
+}
+
+.film-content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.film-affiche {
+  width: 180px;
+  margin-bottom: 20px;
+}
+
+.info-film {
+  width: 150px;
+}
+
+.colonne-left h2 {
+  font-size: 33px;
+  font-family: heebo-extraBold,sans-serif;
+  margin-bottom: 10px;
+}
+
+.colonne-left p {
+  margin: 5px 0;
+  color: white;
+}
+
+.heure-fin {
+  font-size: 10px;
+  font-family: heebo-medium, sans-serif;
+  text-align: end;
+}
+
+/* Picto handicap */
+.picto-handicap {
+  width: 13px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+/* =================== */
+/*   COLONNE DROITE    */
+/* =================== */
+.colonne-right {
+  width: 60%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f0f0;
+  overflow: hidden; /* Empêche le scroll */
+}
+
+.colonne-right h1 {
+  font-size: 30px;
+  font-family: heebo-bold, sans-serif;
+  text-align: center;
+}
+
+.contenu-haut {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container-tarif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =================== */
+/*   CINEPASS          */
+/* =================== */
+.cinepass {
+  width: 505px;
+  height: 56px;
+  background-color: #FFD965;
+  border-radius: 14px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  position: relative;
+  overflow: visible;
+}
+
+.cinepass img {
+  position: absolute;
+  right: 485px;
+  bottom: 5px;
+  width: 50px;
+  height: 66px;
+}
+
+.cinepass p {
+  flex: 1;
+  font-family: 'heebo-medium', sans-serif;
+  font-size: 14px;
+  color: #000;
+  padding-left: 25px;
+}
+
+.cinepass button {
+  width: 84px;
+  height: 26px;
+  background-color: #202020;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  font-family: 'heebo-bold', sans-serif;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* =================== */
+/*   TARIFS            */
+/* =================== */
+.tarif-options {
+  width: 505px;
+  background-color: white;
+  padding: 41px 29px 36px 36px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tarif-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tarif-item p {
+  font-weight: bold;
+  color: #333;
+  font-size: 13px;
+}
+
+.trait {
+  border: 1px solid #e4e4e4;
+  width: 242px;
+  margin: 0 11px 0 12px;
+}
+
+/* Contrôles + / - */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.moins, .plus {
+  width: 25px;
+}
+
+.qty {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* =================== */
+/*   BOUTON MODIFIER   */
+/* =================== */
+.modifier {
+  background-color: #202020;
+  color: #fff;
+  border: none;
+  width: 152px;
+  height: 31px;
+  border-radius: 21px;
+  font-size: 14px;
+  font-family: 'heebo-bold', sans-serif;
+  cursor: pointer;
+  margin-top: 20px;
+  align-self: flex-start;
+  margin-left: calc(50% - 252.5px);
+}
+
+/* =================== */
+/*   RECAP TARIFS      */
+/* =================== */
+.bas-colonne {
+  margin-top: auto;
+  width: 100%;
+}
+
+.recap-tarifs {
+  background-color: white;
+  padding: 20px 40px;
+  border-radius: 12px 12px 0 0;
+}
+
+.recap-tarifs h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.recap-tarifs ul {
+  padding-left: 0;
+  flex-direction: column;
+  align-items: start;
+}
+
+.recap-tarifs li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: #000;
+}
+
+#liste-tarifs {
+  width: 100%;
+}
+
+#liste-tarifs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: #000;
+  width: 100%;
+  padding-right: 175px;
+}
+
+.recap-label {
+  font-family: 'heebo-medium', sans-serif;
+}
+
+.recap-prix {
+  font-family: 'heebo-bold', sans-serif;
+  min-width: 75px;
+  text-align: right;
+  display: inline-block;
+}
+
+/* =================== */
+/*   TOTAL + BOUTON    */
+/* =================== */
+.total-place {
+  background-color: #FFD965;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding-left: 25px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.prix-et-bouton {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 51px;
+}
+
+#total {
+  margin: 0;
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+}
+
+.total-place p {
+  color: #000;
+}
+
+.total-place button.continuer {
+  background-color: #feb91e;
+  color: #181818;
+  border: none;
+  height: 100%;
+  padding: 0 25px;
+  font-size: 16px;
+  font-family: 'heebo-bold', sans-serif;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.fleche-continuer {
+  width: 25px;
+}
+
+.contenu-salle {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-salle {
+  text-align: center;
+}
+
+.nom-salle {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.nom-salle p {
+  color: #000;
+}
+
+.places-libres {
+  font-size: 14px;
+  text-align: center;
+  color: #000;
+}
+
+.plan-salle {
+  padding-right: 5px;
+  padding-top: 50px;
+}
+
+.rangee {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  /*margin: 2px 0;*/
+}
+
+@keyframes pop-selection {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.seat.selectionnee {
+  animation: pop-selection 0.3s ease;
+}
+
+/* Siège standard */
+.seat {
+  width: 25px;
+  height: 25px;
+  margin: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.seat img {
+  width: 100%;
+  height: 100%;
+}
+
+/* États des sièges avec images correspondantes */
+.selectionnee img {
+  content: url("/assets/images/pictos/siege-vert.png");
+}
+
+.occupee img {
+  content: url("/assets/images/pictos/siege-gris.png");
+  pointer-events: none;
+}
+
+.seat.occupee {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.libre img {
+  content: url("/assets/images/pictos/siege-jaune.png");
+}
+
+/* Siège handicap avec fond */
+.handicap-bg {
+  background-color: #daa846;
+  padding: 2px;
+  border-radius: 4px;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.handicap-bg img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Siège handicap sélectionné */
+.handicap-bg.handicap-selectionnee {
+  background-color: #009357; 
+}
+
+.handicap-bg.handicap-selectionnee img {
+  content: url("/assets/images/pictos/handicap-blanc.png");
+  width: 16px;
+  height: 16px;
+}
+
+/* Siège handicap occupee */
+.handicap-bg.handicap-occupee {
+  background-color: #b7b7b7; 
+}
+
+.handicap-bg.handicap-occupee img {
+  content: url("/assets/images/pictos/handicap-blanc.png");
+  width: 16px;
+  height: 16px;
+}
+
+/* Couloir entre colonnes de sièges */
+.couloir {
+  width: 30px;
+}
+
+.ligne-ecran {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.trait-ecran {
+  height: 10px;
+  width: 235px;
+  background-color: #daa846;
+}
+
+.texte-ecran {
+  font-weight: bold;
+  color: #e2aa2d;
+  font-family: 'heebo-bold', sans-serif;
+  font-size: 20px;
+}
+
+.infos-legende {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 25px;
+  padding-left: 56px;
+  padding-right: 57px;
+  padding-bottom: 14px;
+}
+
+.legende-seats {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  color: #000;
+}
+
+.legende-seats div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legende-seats img {
+  width: 27px;
+}
+
+.places-selectionnees {
+  font-size: 11px;
+  color: #000;
+  font-family: 'heebo-medium', sans-serif;
+}
+
+.btn-reserver {
+  width: 100%;
+  height: 67px;
+  background-color: #feb91e;
+  color: #000;
+  font-family: 'heebo-bold', sans-serif;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-reserver .fleche {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.bas-colonne {
+  margin-top: auto;
+  width: 100%;
+}
+
+/*---------------------------------------------- tarif -------------------------------------------*/
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.recap-item {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.recap-item.slide-in {
+  animation: slideIn 0.4s ease forwards;
+}
+
+/* --------------------------------------------------------- snack -------------------*/
+.colonne-right-snack {
+  width: 60%;
+  background: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+}
+
+#snacks-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 0 20px;
+}
+
+.category {
+   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category h2 {
+  font-size: 18px;
+  color: #000;
+  font-family: 'heebo-bold', sans-serif;
+  margin-bottom: 5px;
+}
+
+/* GRILLE DE SNACKS */
+.snack-grid {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* ITEM SNACK */
+.snack-card {
+  background: white;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'heebo-medium', sans-serif;
+  cursor: default;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.snack-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.snack-title {
+  font-size: 12px;
+  color: #000;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.snack-bottom {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+}
+
+.snack-price {
+  font-size: 13px;
+  font-weight: bold;
+  color: #000;
+}
+
+.snack-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.snack-controls button {
+   background: none;
+  border: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.snack-controls img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+}
+
+.snack-qty {
+  font-size: 10px;
+  font-weight: bold;
+  color: #000;
+}
+
+.remove-item {
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  background-color: #feb91e;
+  border: none;
+  border-radius: 50%;        
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.remove-billet {
+  width: 19px;
+  height: 18px;
+  padding: 0;
+  background-color: #feb91e;
+  border: none;
+  border-radius: 50%;         
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.remove-item:focus,
+.remove-billet:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.remove-item img.corbeille,
+.remove-billet img.corbeille {
+  width: 11px;
+  height: 12px;
+  object-fit: contain;
+}
+
+#panier-list {
+  max-height: 100px; 
+  overflow-y: auto;
+  padding-right: 5px; /* pour ne pas couper le contenu à cause de la scrollbar */
+  margin: 0;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Aligne prix + bouton à droite ---- */
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 90px;
+  justify-content: flex-end;
+  margin-left: auto;         /* pousse l'élément à droite */
+  padding-right: 120px;      /* espace fixe depuis le bord droit */
+}
+
+.panier-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  margin-bottom: 5px;
+  width: 100%;
+  padding-right: 10px;
+}
+
+/*----------------------------------------- paiment ----------------------------------------------*/
+
+.form-paiement {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-paiement h2 {
+  font-family: 'heebo-bold';
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #000;
+}
+
+.carte-bancaire {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid #feb91e;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.entete-carte {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'heebo-bold';
+  font-size: 14px;
+  color: #000;
+}
+
+.logo-cartes {
+  height: 20px;
+}
+
+.carte-bancaire input {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'heebo-medium';
+}
+
+.carte-infos {
+  display: flex;
+  gap: 10px;
+}
+
+.carte-infos input {
+  flex: 1;
+}
+
+.google-pay {
+  text-align: right;
+}
+
+.google-pay button {
+  background: #eee;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: 'heebo-bold';
+  cursor: not-allowed;
+}
+
+/*------------------------------------------------ ticket -----------------------------*/
+.colonne-right-ticket {
+  width: 60%;
+  background: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10rem;
+}
+
+.colonne-right-ticket h1 {
+  text-align: center;
+}
+
+.ticket {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.ticket-content {
+  width: 292px;
+  height: 393px;
+  background: #ffffff; 
+  position: relative;
+  padding: 40px 40px;
+  font-family: 'heebo-medium', sans-serif;
+}
+
+.ticket-content h4 {
+  margin-bottom: 10px;
+  font-family: 'heebo-bold', sans-serif;
+  font-size: 18px;
+}
+
+.ticket-content p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+/* Image réduite en arrière-plan avec opacité */
+.ticket-content::before {
+  content: "";
+  position: absolute;
+  top: 80px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 459px; 
+  height: 256px; 
+  background: url('/assets/images/logo/cinema-pathe.jpg') no-repeat center;
+  background-size: contain; 
+  opacity: 0.5; 
+  z-index: 1;
+}
+
+/* Le contenu reste par-dessus */
+.ticket-content * {
+  position: relative;
+  z-index: 2;
+}
+
+.qr-code {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 102px;
+  height: 102px;
+}
+
+.qr-code img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.message-equipe {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 14px;
+  line-height: 1.4;
+  width: 100%;
+}
+
+.numero-salle {
+  font-family: heebo-bold, sans-serif;
+  font-size: 16px;
+  color: #000;
+}

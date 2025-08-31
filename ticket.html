@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinéma Pathé</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <main>
+    <div class="container-colonne">
+      <div class="row-colonne">
+        <!-- Header : bouton retour vers l'accueil -->
+        <header class="page-header">
+          <div>
+            <!-- Pour garder l'alignement -->
+          </div>
+          <button id="btn-accueil">
+            <img src="/assets/images/pictos/fleche.png" alt="Retour" class="fleche-retour">
+            Accueil
+          </button>
+        </header>
+        <!-- Section principale : affichage du ticket de réservation -->
+        <section class="tarif">
+          <!-- Colonne gauche : visuel du film sélectionné -->
+          <div class="colonne-left">
+            <!-- Image de fond dynamique du film -->
+            <img id="film-bg" class="film-bg" src="/assets/images/films/weapons.jpg" alt="affiche en Fond du film">
+            <div class="film-content">
+              <div>
+                <img src="assets/images/pictos/logo-pathe-blanc.png" alt="Logo Pathé" class="logo">
+              </div>
+              <div>
+                <img class="film-affiche" id="film-affiche" src="/assets/images/films/weapons.jpg" alt="Affiche du film">
+              </div>
+              <!-- Informations dynamiques du film et séance -->
+              <div class="info-film color-primary">
+                <h2 id="film-title">Titre du film</h2>
+                <p>Séance : <span id="film-horaire"></span></p>
+                <p class="heure-fin">Fin prévue à <span id="fin-seance"></span></p>
+              </div>
+            </div>
+          </div>
+          <!-- Colonne droite : détails du ticket et message de confirmation -->
+          <div class="colonne-right-ticket">
+            <h1>Merci pour votre réservation</h1>
+            <!-- Ticket résumé de la réservation -->
+            <div class="ticket">
+              <div class="ticket-content">
+                <h4>Pathé Lyon Bellecour</h4>
+                <p id="ticket-film">Titre du film</p>
+                <p id="ticket-seance">Séance choisie</p>
+                <p>Salle : <span id="ticket-salle"></span></p>
+                <p>Sièges : <span id="ticket-places"></span></p>
+                <p>Total payé : <span id="ticket-total"></span></p>
+                <!-- Génération QR code -->
+                <div class="qr-code" id="qrcode"></div>
+              </div>
+            </div>
+            <!-- Message de l’équipe cinéma -->
+            <div class="message-equipe">
+              <p>L’équipe de votre cinéma Pathé <br> vous souhaite une bonne séance !</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- Librairie externe pour générer le QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Script JS qui gère le contenu du ticket et la génération du QR code -->
+  <script src="assets/javascript/ticket.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Pathé</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="responsive.css">
+  </head>
+  <body>
+    <main id="top"><!--ancre pour revenir en haut de page-->
+      <!-- Effet visuel personnalisé pour le curseur -->
+      <div class="cursor-point"></div>
+      <div class="container bg-seance">
+        <div class="row">
+          <!-- En-tête avec fil d’Ariane + bouton de retour -->
+          <header>
+            <nav class="fil-ariane">
+              <a href="index.html">Accueil</a> 
+              <img src="/assets/images/pictos/fleche.png" alt="Flèche vers la droite" class="fleche">
+              <a href="seance.html" class="active">Choisir une séance</a>
+            </nav>
+            <!-- Bouton retour à la page d’accueil -->
+            <button class="btn-retour" onclick="window.location.href='index.html'">
+              <img src="/assets/images/pictos/fleche.png" alt="Flèche vers la gauche" class="fleche-retour">
+              Retour
+            </button>
+          </header>
+          <!-- Filtres dynamiques pour trier les séances -->
+          <div class="filters">
+            <select id="filter-genre" class="filter-select">
+              <option value="">Genres</option>
+            </select>
+            <select id="filter-format" class="filter-select"> 
+              <option value="">Formats</option> 
+            </select>
+            <select id="filter-langue" class="filter-select">
+              <option value="">Langues</option>
+            </select>
+            <div class="search-box">
+              <img src="/assets/images/pictos/rechercher.png" alt="" class="search-icon">
+              <input type="text" id="search" placeholder="Rechercher ...">
+            </div>
+          </div>
+          <!-- Conteneur qui affichera dynamiquement les films disponibles -->
+          <div id="films-container" class="films-container color-primary">
+            <!-- Les films seront injectés ici -->
+          </div>
+          <!-- Bouton retour haut de page -->
+          <div class="retour-haut">
+            <a href="#top">
+              <div class="fleche-haut">
+               <img src="/assets/images/pictos/fleche.png" alt="Flèche vers la droite">
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Scripts JS -->
+    <script src="assets/javascript/seance.js"></script>
+  </body>
+</html>

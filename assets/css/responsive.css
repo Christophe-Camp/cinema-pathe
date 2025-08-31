@@ -1,0 +1,123 @@
+/* =============================== */
+/*        RESPONSIVE MOBILE       */
+/* =============================== */
+@media (max-width: 768px) {
+
+  /* GÉNÉRAL */
+  body {
+    font-size: 14px;
+  }
+
+  .row-colonne,
+  .tarif {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .container-home {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-content {
+    margin-left: 0;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .hero-content p {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .btn-home {
+    width: 100%;
+    max-width: 300px;
+    margin: 1rem auto;
+  }
+
+  /* COLONNE PLACE */
+  .colonne-left, .colonne-right {
+    width: 100%;
+    height: auto;
+  }
+
+  .film-content {
+    padding: 2rem 1rem;
+  }
+
+  .cinepass,
+  .tarif-options {
+    width: 100%;
+  }
+
+  .cinepass img {
+    display: none;
+  }
+
+  .modifier {
+    margin: 1rem auto 0 auto;
+  }
+
+  .recap-tarifs {
+    padding: 1rem;
+  }
+
+  #liste-tarifs li {
+    padding-right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-right {
+    justify-content: space-between;
+    padding-right: 0;
+    margin-left: 0;
+    min-width: auto;
+    width: 100%;
+  }
+
+  /* SNACKS */
+  .colonne-right-snack {
+    width: 100%;
+  }
+
+  .snack-grid {
+    gap: 10px;
+    padding-left: 10px;
+  }
+
+  /* TICKET */
+  .colonne-right-ticket {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .ticket-content {
+    width: 100%;
+    height: auto;
+    padding: 1.5rem;
+  }
+
+  .qr-code {
+    position: static;
+    width: 80px;
+    height: 80px;
+    margin: 1rem auto 0 auto;
+  }
+
+  .recap-tarifs ul,
+  .recap-tarifs li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* RETOUR HAUT */
+  .retour-haut {
+    right: 10px;
+  }
+}

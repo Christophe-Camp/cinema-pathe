@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Pathé</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="responsive.css">
+  </head>
+  <body>
+    <main>
+      <div class="container-colonne">
+        <div class="row-colonne">
+          <!-- Header : fil d’ariane + bouton retour -->
+          <header class="page-header">
+            <nav class="fil-ariane">
+              <ul>
+                <!-- Navigation étapes réservation -->
+                <li><a href="index.html">Accueil</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="seance.html">Choisir une séance</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="place.html">Vos places</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="tarif.html" class="active">tarifs</a></li>
+              </ul>
+            </nav>
+            <!-- Bouton retour vers la page précédente (vos places) -->
+            <button class="btn-retour" onclick="window.location.href='place.html'">
+              <img src="/assets/images/pictos/fleche.png" alt="Retour" class="fleche-retour">
+              Retour
+            </button>
+          </header>
+          <!-- Section principale : choix des tarifs -->
+          <section class="tarif">
+            <!-- Colonne gauche : résumé visuel du film -->
+            <div class="colonne-left">
+              <!-- Image de fond dynamique du film -->
+              <img id="film-bg" class="film-bg" src="/assets/images/films/weapons.jpg" alt="affiche en Fond du film">
+              <div class="film-content">
+                <!-- Logo Pathé -->
+                <div>
+                  <img src="assets/images/pictos/logo-pathe-blanc.png" alt="Logo Pathé" class="logo">
+                </div>
+                <!-- Affiche du film -->
+                <div>
+                  <img id="film-affiche" class="film-affiche" src="/assets/images/films/weapons.jpg" alt="affiche du film">
+                </div>
+                <!-- Informations dynamiques du film et séance -->
+                <div class="info-film color-primary">
+                  <h2 id="film-title">Titre du film</h2>
+                  <p>Séance : <span id="film-horaire"></span></p>
+                  <p class="heure-fin">Fin prévue à <span id="fin-seance"></span></p>
+                </div>
+              </div>
+            </div>
+            <!-- Colonne droite : sélection des tarifs -->
+            <div class="colonne-right">
+              <div class="contenu-haut">
+                <!-- Infos salle dynamiques -->
+                <span id="numero-salle" class="numero-salle"></span>
+                <h1>Sélectionnez vos tarifs</h1>
+                <!-- Conteneur tarifs avec options CinéPass et tarifs spécifiques -->
+                <div class="container-tarif">
+                  <!-- Bloc CinéPass / code promo -->
+                  <div class="cinepass">
+                    <img src="assets/images/pictos/cinepass.png" alt="CinéPass">
+                    <p>Ajoutez votre CinéPass ou code promo...</p>
+                    <button>Ajouter</button>
+                  </div>
+                  <!-- Options tarifs à sélectionner -->
+                  <div class="tarif-options">
+                    <!-- Tarif "Matin" -->
+                    <div class="tarif-item">     
+                      <p>Matin</p>
+                      <div class="trait"></div>
+                      <div class="controls">
+                        <!-- Bouton diminuer quantité -->
+                        <button class="moins">
+                          <img src="/assets/images/pictos/bouton-moins.png" alt="moins" class="moins">
+                        </button>
+                        <!-- Quantité sélectionnée -->
+                        <p class="qty">0</p>
+                        <!-- Bouton augmenter quantité -->
+                        <button class="plus">
+                          <img src="/assets/images/pictos/bouton-plus.png" alt="plus" class="plus">
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Tarif "Moins de 14 ans" -->
+                    <div class="tarif-item">
+                      <p>Moins de 14 ans</p>
+                      <div class="trait"></div>
+                      <div class="controls">
+                        <button class="moins">
+                          <img src="/assets/images/pictos/bouton-moins.png" alt="moins" class="moins">
+                        </button>
+                        <p class="qty">0</p>
+                        <button class="plus">
+                          <img src="/assets/images/pictos/bouton-plus.png" alt="plus" class="plus">
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Bouton modifier pour revenir aux places -->
+                  <button class="modifier" onclick="window.location.href='place.html'">Modifier vos places</button>
+                </div>
+              </div>
+              <!-- Partie basse : récapitulatif des tarifs sélectionnés + total -->
+              <div class="bas-colonne">
+                <div class="recap-tarifs">
+                  <h3>Mes tarifs</h3>
+                  <!-- Liste des tarifs choisis injectée dynamiquement -->
+                  <ul id="liste-tarifs"></ul>
+                </div>
+                <div class="total-place">
+                  <p>Total à régler</p>
+                  <div class="prix-et-bouton">
+                    <!-- Affichage dynamique du montant total -->
+                    <p id="total"> 0.00 € <!--on affiche le total des tickets--></p>
+                    <!-- Bouton continuer vers étape suivante -->
+                    <button class="continuer" id="btn-continuer">Continuer
+                      <img src="/assets/images/pictos/fleche-droite.png" alt="fleche continuer" class="fleche-continuer">
+                    </button> 
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </main>
+    <!-- Scripts JS -->
+    <script src="assets/javascript/tarif.js"></script>
+    <script src="assets/javascript/reservation.js"></script>
+  </body>
+</html>

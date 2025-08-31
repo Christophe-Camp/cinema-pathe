@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinéma Pathé</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <main>
+    <div class="container-colonne">
+      <div class="row-colonne">
+        <!-- En-tête avec fil d’Ariane et bouton retour -->
+        <header class="header-paiement">
+          <nav class="fil-ariane">
+            <ul>
+              <!-- Navigation étape par étape dans le processus de réservation -->
+              <li><a href="index.html">Accueil</a><img src="/assets/images/pictos/fleche.png" class="fleche" alt="Flèche vers la droite"></li>
+              <li><a href="seance.html">Choisir une séance</a><img src="/assets/images/pictos/fleche.png" class="fleche" alt="Flèche vers la droite"></li>
+              <li><a href="place.html">Vos places</a><img src="/assets/images/pictos/fleche.png" class="fleche" alt="Flèche vers la droite"></li>
+              <li><a href="tarif.html">Tarifs</a><img src="/assets/images/pictos/fleche.png" class="fleche" alt="Flèche vers la droite"></li>
+              <li><a href="snack.html">Snacks</a><img src="/assets/images/pictos/fleche.png" class="fleche" alt="Flèche vers la droite"></li>
+              <li><a href="paiement.html" class="active">Paiement</a></li>
+            </ul>
+          </nav>
+          <!-- Bouton pour revenir à l'étape précédente -->
+          <button class="btn-retour" onclick="window.location.href='snack.html'">
+            <img src="/assets/images/pictos/fleche.png" class="fleche-retour" alt="Flèche vers la gauche"> 
+            Retour
+          </button>
+        </header>
+        <!-- Section principale avec les deux colonnes -->
+        <section class="tarif">
+          <!-- Colonne gauche : informations sur le film -->
+          <div class="colonne-left">
+            <img id="film-bg" class="film-bg" src="/assets/images/films/weapons.jpg" alt="affiche en Fond du film">
+            <div class="film-content">
+              <div>
+                <img src="assets/images/pictos/logo-pathe-blanc.png" alt="Logo Pathé" class="logo">
+              </div>
+              <div >
+                <img id="film-affiche" class="film-affiche" src="/assets/images/films/weapons.jpg" alt="affiche du film">
+              </div>
+              <!-- Infos dynamiques du film injectées en JS -->
+              <div class="info-film color-primary">
+                <h2 id="film-title">Titre du film</h2>
+                <p>Séance : <span id="film-horaire"></span></p>
+                <p class="heure-fin">Fin prévue à <span id="fin-seance"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne droite : formulaire de paiement -->
+          <div class="colonne-right">
+            <!-- Partie haute avec les options de paiement -->
+            <div class="contenu-haut">
+              <span id="numero-salle" class="numero-salle">
+              </span>
+              <h1>Paiement sécurisé</h1>
+
+              <form id="paymentForm" class="form-paiement">
+                <h2>Choisir mon mode de paiement</h2>
+
+                <div class="carte-bancaire">
+                  <div class="entete-carte">
+                    Carte bancaire
+                    <img src="assets/images/pictos/cb-logo.webp" alt="logos cartes" class="logo-cartes">
+                  </div>
+                  <input type="text" id="cardNumber" placeholder="Numéro de carte" maxlength="19" required>
+                  <div class="carte-infos">
+                    <input type="text" placeholder="MM/AA" maxlength="5" required>
+                    <input type="text" placeholder="Cryptogramme" maxlength="3" required>
+                  </div>
+                </div>
+                <!-- Option Google Pay (désactivée pour l’instant) -->
+                <div class="google-pay">
+                  <button type="button" disabled>Google Pay</button>
+                </div>
+              </form>
+            </div>
+             <!-- Bas de page avec le total à payer et bouton continuer -->
+            <div class="bas-colonne">
+              <div class="total-place">
+                <p>Total à régler</p>
+                <div class="prix-et-bouton">
+                  <p id="total">0.00 €</p>
+                  <button class="continuer" type="submit" form="paymentForm">
+                    Continuer
+                    <img src="/assets/images/pictos/fleche-droite.png" class="fleche-continuer" alt="Flèche vers la droite">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- Scripts JS -->
+  <script src="assets/javascript/paiement.js"></script>
+  <script src="assets/javascript/reservation.js"></script>
+</body>
+</html>

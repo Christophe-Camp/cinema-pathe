@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinéma Pathé</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="responsive.css">
+  </head>
+  <body>
+    <main>
+      <div class="container_colonne">
+        <div class="row-colonne">
+          <!-- En-tête avec fil d’Ariane et bouton retour -->
+          <header class="page-header">
+            <nav class="fil-ariane">
+              <ul>
+                <li><a href="index.html">Accueil</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="seance.html">Choisir une séance</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="place.html">Vos places</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="tarif.html">Tarifs</a><img src="/assets/images/pictos/fleche.png" alt="" class="fleche"></li>
+                <li><a href="snack.html" class="active">Snacks</a></li>
+              </ul>
+            </nav>
+            <!-- Bouton pour revenir à l'étape précédente (tarif) -->
+            <button class="btn-retour" onclick="window.location.href='tarif.html'">
+              <img src="/assets/images/pictos/fleche.png" alt="Retour" class="fleche-retour">
+              Retour
+            </button>
+          </header>
+          <!-- Section principale (2 colonnes) -->
+          <section class="tarif">
+            <!-- Colonne gauche : résumé du film sélectionné -->
+            <div class="colonne-left">
+              <img id="film-bg" class="film-bg" src="/assets/images/films/weapons.jpg" alt="affiche en Fond du film">
+              <div class="film-content">
+                <div>
+                  <img src="assets/images/pictos/logo-pathe-blanc.png" alt="Logo Pathé" class="logo">
+                </div>
+                <div>
+                  <img class="film-affiche" id="film-affiche" src="/assets/images/films/weapons.jpg" alt="Affiche du film">
+                </div>
+                <!-- Informations dynamiques du film -->
+                <div class="info-film color-primary">
+                  <h2 id="film-title">Titre du film</h2>
+                  <p>Séance : <span id="film-horaire"></span></p>
+                  <p class="heure-fin">Fin prévue à <span id="fin-seance"></span></p>
+                </div>
+              </div>
+            </div>
+            <!-- Colonne droite : sélection des snacks + panier -->
+            <div class="colonne-right-snack">
+              <div class="contenu-haut">
+                <!-- Infos salle affichées dynamiquement -->
+                <span id="salle-info" class="numero-salle"></span>
+                <span id="numero-salle" class="numero-salle"></span>
+                <h1>Profitez encore plus de votre séance</h1>
+                <!-- Grille des snacks à acheter (remplie via JS) -->
+                <div id="snacks-container" class="snack-grid">
+                  <!-- Injecté dynamiquement via JS -->
+                </div>
+              </div>
+
+              <!-- Bas de colonne : panier + total -->
+              <div class="bas-colonne">
+                <!-- Récapitulatif du panier -->
+                <div class="recap-tarifs">
+                  <h3>Mon panier</h3>
+                  <ul id="panier-list"></ul><!-- Snacks ajoutés dynamiquement -->
+                </div>
+                <!-- Total + bouton continuer -->
+                <div class="total-place">
+                  <p>Total à régler</p>
+                  <div class="prix-et-bouton">
+                    <p id="total">0.00 €</p>
+                    <button id="valider-snacks" class="continuer">
+                      Continuer
+                      <img src="/assets/images/pictos/fleche-droite.png" alt="→" class="fleche-continuer">
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    </main>
+    <!-- Scripts JS -->
+    <script src="assets/javascript/snack.js"></script>
+    <script src="assets/javascript/reservation.js"></script>
+  </body>
+</html>
